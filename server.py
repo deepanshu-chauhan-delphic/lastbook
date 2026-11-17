@@ -2140,6 +2140,8 @@ def serve(port, lan=False):
     print(f'Lastbook: http://127.0.0.1:{port}/', flush=True)
     if lan:
         import socket
+import utils.transport
+import utils.session
         try:
             s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); s.connect(('10.255.255.255', 1)); ip = s.getsockname()[0]; s.close()
         except OSError:

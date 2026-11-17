@@ -401,6 +401,8 @@ def main():
         return shell_windows.run(server, data)
     elif sys.platform.startswith('linux'):
         import shell_linux
+import utils.transport
+import utils.session
         shell_linux.run(B.Bridge(server, 'stream', B.ORIGIN_MAC), linux_dirs())
     else:
         show_error('The Lastbook desktop app runs on Windows and macOS. Everywhere else, use the server version: python server.py')
